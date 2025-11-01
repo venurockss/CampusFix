@@ -139,16 +139,16 @@ const AdminDashboardScreen = ({ navigation }) => {
   const handleQuickAction = (action) => {
     switch (action) {
       case 'assign':
-        Alert.alert('Assign Issues', 'Issue assignment functionality will be implemented.');
+        navigation.navigate('AssignIssues');
         break;
       case 'resolve':
-        Alert.alert('Resolve Issues', 'Issue resolution functionality will be implemented.');
+        navigation.navigate('ResolveIssues');
         break;
       case 'users':
-        Alert.alert('Manage Users', 'User management functionality will be implemented.');
+        navigation.navigate('ManageUsers');
         break;
       case 'reports':
-        Alert.alert('Generate Reports', 'Report generation functionality will be implemented.');
+        navigation.navigate('GenerateReports');
         break;
       default:
         Alert.alert('Action', `${action} functionality will be implemented.`);

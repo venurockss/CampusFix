@@ -87,7 +87,7 @@ const IssueDetailScreen = ({ navigation, route }) => {
       Alert.alert('Cannot Edit', 'This issue has been resolved and cannot be edited.');
       return;
     }
-    Alert.alert('Edit Issue', 'Edit functionality will be implemented.');
+    navigation.navigate('EditIssue', { issue });
   };
 
   const handleDeleteIssue = () => {

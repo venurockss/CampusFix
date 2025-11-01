@@ -17,6 +17,7 @@ import ReportIssueScreen from '../screens/ReportIssueScreen';
 import IssueStatusScreen from '../screens/IssueStatusScreen';
 import IssueDetailScreen from '../screens/IssueDetailScreen';
 import AllIssuesScreen from '../screens/AllIssuesScreen';
+import EditIssueScreen from '../screens/EditIssueScreen';
 
 // Admin & Technician Screens
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
@@ -28,6 +29,17 @@ import SettingsScreen from '../screens/SettingsScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import FeedbackScreen from '../screens/FeedbackScreen';
 import AnalyticsScreen from '../screens/admin/AnalyticsScreen';
+import AssignIssuesScreen from '../screens/admin/AssignIssuesScreen';
+import ResolveIssuesScreen from '../screens/admin/ResolveIssuesScreen';
+import ManageUsersScreen from '../screens/admin/ManageUsersScreen';
+import GenerateReportsScreen from '../screens/admin/GenerateReportsScreen';
+
+// Profile Management Screens
+import EditProfileScreen from '../screens/profile/EditProfileScreen';
+import ChangePasswordScreen from '../screens/profile/ChangePasswordScreen';
+import PrivacySettingsScreen from '../screens/profile/PrivacySettingsScreen';
+import HelpSupportScreen from '../screens/profile/HelpSupportScreen';
+import AboutCampusFixScreen from '../screens/profile/AboutCampusFixScreen';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -206,14 +218,28 @@ const AppNavigator = () => {
         <Stack.Screen name="AdminApp" component={AdminTabNavigator} />
         <Stack.Screen name="TechnicianApp" component={TechnicianTabNavigator} />
         
-        {/* Issue Management Screens */}
-        <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
-        <Stack.Screen name="IssueDetail" component={IssueDetailScreen} />
-        <Stack.Screen name="AllIssues" component={AllIssuesScreen} />
+                       {/* Issue Management Screens */}
+               <Stack.Screen name="ReportIssue" component={ReportIssueScreen} />
+               <Stack.Screen name="IssueDetail" component={IssueDetailScreen} />
+               <Stack.Screen name="AllIssues" component={AllIssuesScreen} />
+               <Stack.Screen name="EditIssue" component={EditIssueScreen} />
+
+               {/* Admin Management Screens */}
+               <Stack.Screen name="AssignIssues" component={AssignIssuesScreen} />
+               <Stack.Screen name="ResolveIssues" component={ResolveIssuesScreen} />
+               <Stack.Screen name="ManageUsers" component={ManageUsersScreen} />
+               <Stack.Screen name="GenerateReports" component={GenerateReportsScreen} />
         
-        {/* User Management Screens */}
-        <Stack.Screen name="Settings" component={SettingsScreen} />
-        <Stack.Screen name="Feedback" component={FeedbackScreen} />
+                       {/* User Management Screens */}
+               <Stack.Screen name="Settings" component={SettingsScreen} />
+               <Stack.Screen name="Feedback" component={FeedbackScreen} />
+
+               {/* Profile Management Screens */}
+               <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+               <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+               <Stack.Screen name="PrivacySettings" component={PrivacySettingsScreen} />
+               <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+               <Stack.Screen name="AboutCampusFix" component={AboutCampusFixScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

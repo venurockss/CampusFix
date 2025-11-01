@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../api/client';
 
 const AuthContext = createContext();
 
@@ -39,51 +40,37 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password, role) => {
     try {
-      // Simulate API call - replace with actual authentication
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      const mockAuthResponse = {
-        token: 'mock-jwt-token-' + Date.now(),
-        user: {
-          id: '1',
-          email: email,
-          role: role,
-          name: email.split('@')[0],
-        },
-      };
-
-      // Store authentication data
-      await AsyncStorage.setItem('authToken', mockAuthResponse.token);
-      await AsyncStorage.setItem('userData', JSON.stringify(mockAuthResponse.user));
-      
-      setToken(mockAuthResponse.token);
-      setUser(mockAuthResponse.user);
-      
-      return { success: true, user: mockAuthResponse.user };
+      const form = new URLSearchParams();
+      form.append('username', email);
+      form.append('password', password);
+      const res = await api.post('/api/auth/login', form, {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      });
+      const tokenValue = res.data?.access_token;
+      const userData = res.data?.user || { email, role, name: email.split('@')[0] };
+      await AsyncStorage.setItem('authToken', tokenValue);
+      await AsyncStorage.setItem('userData', JSON.stringify(userData));
+      setToken(tokenValue);
+      setUser(userData);
+      return { success: true, user: userData };
     } catch (error) {
-      console.error('Login error:', error);
+      console.error('Login error:', error?.response?.data || error.message);
       return { success: false, error: 'Login failed' };
     }
   };
 
   const signup = async (userData, role) => {
     try {
-      // Simulate API call - replace with actual registration
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const mockSignupResponse = {
-        success: true,
-        message: 'Account created successfully!',
-        user: {
-          id: 'new-user-' + Date.now(),
-          ...userData,
-          role: role,
-        },
+      const payload = {
+        email: userData.email,
+        password: userData.password,
+        full_name: `${userData.firstName || ''} ${userData.lastName || ''}`.trim(),
+        role: role === 'faculty' ? 'technician' : role,
       };
-
+      await api.post('/api/auth/signup', payload);
       return { success: true, message: 'Account created successfully!' };
     } catch (error) {
-      console.error('Signup error:', error);
+      console.error('Signup error:', error?.response?.data || error.message);
       return { success: false, error: 'Registration failed' };
     }
   };

@@ -111,8 +111,8 @@ const HomeDashboardScreen = ({ navigation }) => {
     const roleStats = mockStats[userData.role] || mockStats.student;
     const roleIssues = mockRecentIssues[userData.role] || mockRecentIssues.student;
     
-    setStats(roleStats);
-    setRecentIssues(roleIssues);
+    setStats(roleStats || { total: 0, resolved: 0, pending: 0, inProgress: 0 });
+    setRecentIssues(roleIssues || []);
   };
 
   const onRefresh = async () => {
@@ -261,7 +261,7 @@ const HomeDashboardScreen = ({ navigation }) => {
           </View>
           
           <View style={[styles.issuesContainer, { backgroundColor: colors.surface }]}>
-            {recentIssues.map((issue) => (
+            {(recentIssues || []).map((issue) => (
               <TouchableOpacity
                 key={issue.id}
                 style={[styles.issueCard, { backgroundColor: colors.surfaceVariant }]}

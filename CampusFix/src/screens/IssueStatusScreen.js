@@ -150,41 +150,62 @@ const IssueStatusScreen = ({ navigation }) => {
   };
 
   const renderIssueCard = ({ item }) => (
-    <TouchableOpacity
-      style={styles.issueCard}
-      onPress={() => handleIssuePress(item)}
-    >
-      <View style={styles.issueHeader}>
-        <Text style={styles.issueTitle}>{item.title}</Text>
-        <View style={[
-          styles.statusBadge,
-          { backgroundColor: getStatusColor(item.status) }
-        ]}>
-          <Text style={styles.statusText}>{item.status}</Text>
+    <View style={styles.issueCard}>
+      <TouchableOpacity
+        style={styles.issueContent}
+        onPress={() => handleIssuePress(item)}
+      >
+        <View style={styles.issueHeader}>
+          <Text style={styles.issueTitle}>{item.title}</Text>
+          <View style={[
+            styles.statusBadge,
+            { backgroundColor: getStatusColor(item.status) }
+          ]}>
+            <Text style={styles.statusText}>{item.status}</Text>
+          </View>
         </View>
-      </View>
-      
-      <View style={styles.issueDetails}>
-        <Text style={styles.issueCategory}>{item.category}</Text>
-        <View style={[
-          styles.priorityBadge,
-          { backgroundColor: getPriorityColor(item.priority) }
-        ]}>
-          <Text style={styles.priorityText}>{item.priority}</Text>
+        
+        <View style={styles.issueDetails}>
+          <Text style={styles.issueCategory}>{item.category}</Text>
+          <View style={[
+            styles.priorityBadge,
+            { backgroundColor: getPriorityColor(item.priority) }
+          ]}>
+            <Text style={styles.priorityText}>{item.priority}</Text>
+          </View>
         </View>
+        
+        <Text style={styles.issueLocation}>📍 {item.location}</Text>
+        <Text style={styles.issueDate}>📅 {item.date}</Text>
+        
+        {item.assignedTo && (
+          <Text style={styles.assignedTo}>👤 Assigned to: {item.assignedTo}</Text>
+        )}
+        
+        {item.eta && (
+          <Text style={styles.eta}>⏰ ETA: {item.eta}</Text>
+        )}
+      </TouchableOpacity>
+      
+      {/* Action Buttons */}
+      <View style={styles.actionButtons}>
+        {(item.status === 'Pending' || item.status === 'In Progress') && (
+          <TouchableOpacity
+            style={styles.editButton}
+            onPress={() => navigation.navigate('EditIssue', { issue: item })}
+          >
+            <Text style={styles.editButtonText}>✏️ Edit</Text>
+          </TouchableOpacity>
+        )}
+        
+        <TouchableOpacity
+          style={styles.viewButton}
+          onPress={() => handleIssuePress(item)}
+        >
+          <Text style={styles.viewButtonText}>👁️ View</Text>
+        </TouchableOpacity>
       </View>
-      
-      <Text style={styles.issueLocation}>📍 {item.location}</Text>
-      <Text style={styles.issueDate}>📅 {item.date}</Text>
-      
-      {item.assignedTo && (
-        <Text style={styles.assignedTo}>👤 Assigned to: {item.assignedTo}</Text>
-      )}
-      
-      {item.eta && (
-        <Text style={styles.eta}>⏰ ETA: {item.eta}</Text>
-      )}
-    </TouchableOpacity>
+    </View>
   );
 
   const renderFilterButton = (filter, label) => (
@@ -314,9 +335,12 @@ const styles = StyleSheet.create({
   },
   issueCard: {
     backgroundColor: '#2a2a2a',
-    padding: 15,
     borderRadius: 12,
     marginBottom: 15,
+    overflow: 'hidden',
+  },
+  issueContent: {
+    padding: 15,
   },
   issueHeader: {
     flexDirection: 'row',
@@ -378,6 +402,35 @@ const styles = StyleSheet.create({
   eta: {
     color: '#FF9800',
     fontSize: 12,
+  },
+  actionButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#3a3a3a',
+  },
+  editButton: {
+    backgroundColor: '#2196F3',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  editButtonText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  viewButton: {
+    backgroundColor: '#4CAF50',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  viewButtonText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
   },
   emptyContainer: {
     alignItems: 'center',

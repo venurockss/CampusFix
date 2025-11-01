@@ -42,26 +42,23 @@ const ProfileScreen = ({ navigation }) => {
   };
 
   const handleEditProfile = () => {
-    Alert.alert('Edit Profile', 'Profile editing functionality will be implemented.');
+    navigation.navigate('EditProfile');
   };
 
   const handleChangePassword = () => {
-    Alert.alert('Change Password', 'Password change functionality will be implemented.');
+    navigation.navigate('ChangePassword');
   };
 
   const handlePrivacySettings = () => {
-    Alert.alert('Privacy Settings', 'Privacy settings functionality will be implemented.');
+    navigation.navigate('PrivacySettings');
   };
 
   const handleHelpSupport = () => {
-    Alert.alert('Help & Support', 'Help and support functionality will be implemented.');
+    navigation.navigate('HelpSupport');
   };
 
   const handleAboutApp = () => {
-    Alert.alert(
-      'About CampusFix',
-      'CampusFix v1.0.0\n\nA comprehensive campus issue management app for students, faculty, and administrators.\n\nFeatures:\n• Report and track issues\n• Real-time notifications\n• Role-based access\n• Analytics and insights'
-    );
+    navigation.navigate('AboutCampusFix');
   };
 
   const getRoleLabel = (role) => {
